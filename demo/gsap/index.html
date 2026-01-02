@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GSAP Hero Scroll Animation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- GSAP -->
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      position: relative;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .sky {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+    }
+
+    .moon {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: #f1f5f9;
+      border-radius: 50%;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 60px rgba(241, 245, 249, 0.6);
+    }
+
+    .sun {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: #fbbf24;
+      border-radius: 50%;
+      bottom: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 80px rgba(251, 191, 36, 0.8);
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    }
+
+    /* NORMAL SECTIONS */
+    section {
+      height: 100vh;
+      padding: 80px;
+      font-size: 2rem;
+    }
+
+    .section-1 {
+      background: #fbbf24;
+    }
+
+    .section-2 {
+      background: #e2e8f0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="sky">
+      <!-- Moon -->
+      <div class="moon"></div>
+      
+      <!-- Sun -->
+      <div class="sun"></div>
+      
+      <!-- Stars -->
+      <div class="star" style="top: 15%; left: 20%;"></div>
+      <div class="star" style="top: 25%; left: 30%;"></div>
+      <div class="star" style="top: 10%; left: 40%;"></div>
+      <div class="star" style="top: 30%; left: 60%;"></div>
+      <div class="star" style="top: 20%; left: 70%;"></div>
+      <div class="star" style="top: 35%; left: 80%;"></div>
+      <div class="star" style="top: 12%; left: 85%;"></div>
+      <div class="star" style="top: 28%; left: 15%;"></div>
+      <div class="star" style="top: 18%; left: 50%;"></div>
+      <div class="star" style="top: 32%; left: 45%;"></div>
+    </div>
+  </section>
+
+  <!-- NORMAL CONTENT -->
+  <section class="section-1">
+    Normal section 1
+  </section>
+
+  <section class="section-2">
+    Normal section 2
+  </section>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "+=150%",
+        scrub: true,
+        pin: true
+      }
+    });
+
+    // Night to Dawn to Day transition
+    tl.to(".hero", {
+      background: "linear-gradient(to bottom, #1e3a8a, #fb923c)",
+      duration: 0.4,
+      ease: "none"
+    })
+    .to(".hero", {
+      background: "linear-gradient(to bottom, #38bdf8, #fbbf24)",
+      duration: 0.6,
+      ease: "none"
+    });
+
+    // Moon moves up and fades out
+    tl.to(".moon", {
+      y: -200,
+      opacity: 0,
+      duration: 0.5,
+      ease: "none"
+    }, 0);
+
+    // Stars fade out and move away
+    tl.to(".star", {
+      opacity: 0,
+      y: -100,
+      scale: 0,
+      duration: 0.5,
+      ease: "none"
+    }, 0);
+
+    // Sun rises from bottom
+    tl.to(".sun", {
+      bottom: "20%",
+      duration: 0.8,
+      ease: "none"
+    }, 0.3);
+  </script>
+
+</body>
+</html>
